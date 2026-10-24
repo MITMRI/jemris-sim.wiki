@@ -23,24 +23,24 @@ MRzeroCore normally receives two Python objects:
 
 A voxel-grid phantom contains tensors such as
 
-$$
+```math
 \mathrm{PD},T_1,T_2,T_2',D,B_0
 \in\mathbb R^{N_x\times N_y\times N_z},
-$$
+```
 
 plus complex transmit and receive sensitivity arrays. `phantom.B0` is a scalar
 off-resonance map in Hz, not an absolute main-field value in tesla.
 
 For hydrogen, convert a measured longitudinal field deviation using
 
-$$
+```math
 \Delta f(\mathbf r)
 =
 \frac{\gamma}{2\pi}
 \left[B_\parallel(\mathbf r)-B_{\mathrm{reference}}\right],
 \qquad
 \frac{\gamma}{2\pi}\approx42.57747892\times10^6\ \mathrm{Hz/T}.
-$$
+```
 
 ## Simulation
 
@@ -58,12 +58,12 @@ signal, kspace = mr0.util.simulate(sequence, phantom)
 PDG tracks transverse and longitudinal phase-distribution states. At the event
 level, the evolution can be summarized as
 
-$$
+```math
 \mathbf s_{n+1}
 =
 \mathcal D(\Delta t,T_1,T_2,T_2',\Delta f,\Delta\mathbf k)
 \mathcal R(\alpha,\phi)\mathbf s_n+\mathbf b_n.
-$$
+```
 
 This representation avoids integrating a dense set of isochromats over every
 small time step. PyTorch automatic differentiation can propagate gradients
@@ -82,8 +82,8 @@ loss, optimization, or machine-learning code.
 ## Important scope distinction
 
 MRzeroCore supports a scalar off-resonance map distributed over three spatial
-dimensions, $B_0(x,y,z)$. That is not the same as direct Bloch evolution under
-an arbitrary vector field $(B_x,B_y,B_z)$ whose direction varies spatially.
+dimensions, `B_0(x,y,z)`. That is not the same as direct Bloch evolution under
+an arbitrary vector field `(B_x,B_y,B_z)` whose direction varies spatially.
 See the [comparison](JEMRIS-vs.-MRzeroCore) for the mathematical distinction.
 
 ## External references
