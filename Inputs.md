@@ -262,4 +262,3 @@ Before comparing the two simulators, verify:
 
 Next: [JEMRIS simulation](Simulation), [MRzero Documentation](MRzero-Documentation),
 or [JEMRIS vs. MRzeroCore](JEMRIS-vs.-MRzeroCore).
-
